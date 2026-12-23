@@ -2,6 +2,12 @@
 
 <h1>Inventory Items</h1>
 
+<div class="d-flex justify-content-end mt-4">
+    <a asp-controller="Inventory" asp-action="AddItem" class="btn btn-primary">
+        <i class="fa-solid fa-plus" aria-hidden="true"></i> Add Item
+    </a>
+</div>
+
 <div class="text-center mt-4">
 @{
     if (!Model.Any())
@@ -33,9 +39,9 @@
                             <a asp-controller="Inventory" asp-action="EditItem" asp-route-id="@item.Id" class="btn btn-primary">
                                 <i class="fa-solid fa-pen-clip" aria-hidden="true"></i> Edit
                             </a>
-                            <a asp-controller="Inventory" asp-action="DeleteItem" asp-route-id="@item.Id" class="btn btn-danger">
+                            <button type="button" class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#deleteItemModal" data-item-id="@item.Id" data-item-name="@item.Name">
                                 <i class="fa-solid fa-trash-can" aria-hidden="true"></i> Delete
-                            </a>
+                            </button>
                         </td>
                     </tr>
                 }
@@ -44,8 +50,34 @@
     }
 }
 </div>
-<div class="d-flex justify-content-center mt-4">
-    <a asp-controller="Inventory" asp-action="AddItem" class="btn btn-primary">
-        <i class="fa-solid fa-plus" aria-hidden="true"></i> Add Item
-    </a>
+
+<div class="modal fade" id="deleteItemModal" tabindex="-1" aria-labelledby="deleteItemModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="deleteItemModalLabel">Confirm deletion</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="No, cancel"></button>
+            </div>
+            <div class="modal-body">
+                Are you sure you want to delete <strong id="deleteItemName"></strong>?
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">No</button>
+                <form asp-controller="Inventory" asp-action="DeleteItem" method="post" id="deleteItemForm">
+                    <input type="hidden" name="id" id="deleteItemId" />
+                    <button type="submit" class="btn btn-danger">Yes, delete</button>
+                </form>
+            </div>
+        </div>
+    </div>
 </div>
+
+@section Scripts {
+    <script>
+        document.getElementById('deleteItemModal').addEventListener('show.bs.modal', function (event) {
+            const button = event.relatedTarget;
+            document.getElementById('deleteItemId').value = button.getAttribute('data-item-id');
+            document.getElementById('deleteItemName').textContent = button.getAttribute('data-item-name');
+        });
+    </script>
+}

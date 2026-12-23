@@ -75,4 +75,20 @@ public class InventoryController : Controller
 
         return View(item);
     }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public IActionResult DeleteItem(int id)
+    {
+        var item = _inventoryDB.Items.Find(id);
+        if (item == null)
+        {
+            return RedirectToActionPermanent(nameof(ViewItems));
+        }
+
+        _inventoryDB.Items.Remove(item);
+        _inventoryDB.SaveChanges();
+
+        return RedirectToAction(nameof(ViewItems));
+    }
 }

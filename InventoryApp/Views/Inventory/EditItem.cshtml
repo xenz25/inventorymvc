@@ -15,13 +15,16 @@
         <span asp-validation-for="Price" class="text-danger"></span>
     </div>
     <div class="form-group">
-        <label asp-for="StockCount" class="mt-4"></label>
+        <label asp-for="StockCount" class="mt-4">Stocks</label>
         <input asp-for="StockCount" class="form-control" placeholder="Enter stock count" />
         <span asp-validation-for="StockCount" class="text-danger"></span>
     </div>
 
     <div class="d-flex justify-content-end mt-4">
-        <button type="submit" class="btn btn-primary">
+        <a asp-controller="Inventory" asp-action="ViewItems" type="button" class="btn btn-danger">
+            <i class="fa-solid fa-xmark"></i> Cancel
+        </a>
+        <button type="submit" class="btn btn-primary" style="margin-left: 10px">
             <i class="far fa-save" aria-hidden="true"></i> Save
         </button>
     </div>
