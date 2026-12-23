@@ -1,3 +1,6 @@
+using InventoryApp.Data;
+using Microsoft.EntityFrameworkCore;
+
 namespace InventoryApp;
 
 public class Program
@@ -8,6 +11,10 @@ public class Program
 
         // Add services to the container.
         builder.Services.AddControllersWithViews();
+
+        // Add In Memory Database for InventoryDBContext
+        builder.Services.AddDbContext<InventoryDBContext>(options =>
+            options.UseInMemoryDatabase("InventoryDB"));
 
         var app = builder.Build();
 

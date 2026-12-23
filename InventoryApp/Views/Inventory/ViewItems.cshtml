@@ -1,12 +1,36 @@
-﻿<!DOCTYPE html>
-<html>
-<head>
-    <title>Page Title</title>
-</head>
-<body>
+﻿@model IEnumerable<InventoryApp.Models.Item>
 
-    <h1>This is a Heading</h1>
-    <p>This is a paragraph.</p>
+<h1>Inventory Items</h1>
 
-</body>
-</html>
+@{
+    if (!Model.Any())
+    {
+        <div class="text-center" style="margin-top: 100px">
+            <p>No items found in the inventory.</p>
+        </div>
+    }
+    else
+    {
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Stocks</th>
+                    <th>Price</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.Id</td>
+                        <td>@item.Name</td>
+                        <td>@item.StockCount</td>
+                        <td>@item.Price</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+}

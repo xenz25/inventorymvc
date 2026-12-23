@@ -1,13 +1,22 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using InventoryApp.Data;
+using Microsoft.AspNetCore.Mvc;
 
 namespace InventoryApp.Controllers;
 
 public class InventoryController : Controller
 {
+    private readonly InventoryDBContext _inventoryDB;
+
+    public InventoryController(InventoryDBContext inventoryDB)
+    {
+        _inventoryDB = inventoryDB;
+    }
+
     public IActionResult ViewItems()
     {
         ViewData["Title"] = "Inventory";
-        return View();
+        var items = _inventoryDB.Items.ToList();
+        return View(items);
     }
 
     public IActionResult AddItem()
@@ -16,14 +25,14 @@ public class InventoryController : Controller
         return View();
     }
 
-    public IActionResult AddItemSubmit()
+    public IActionResult AddEditItemSubmit()
     {
         return RedirectToAction("ViewItems");
     }
 
     public IActionResult EditItem()
     {
-        return RedirectToAction("ViewItems");
+        ViewData["Title"] = "Edit Item";
+        return View();
     }
-
 }
