@@ -34,7 +34,7 @@ public class Program
         app.MapStaticAssets();
         app.MapControllerRoute(
             name: "default",
-            pattern: "{controller=Home}/{action=Index}/{id?}")
+            pattern: "{controller=Inventory}/{action=ViewItems}/{id?}")
             .WithStaticAssets();
 
         app.Run();

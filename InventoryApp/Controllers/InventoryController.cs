@@ -1,4 +1,5 @@
 ﻿using InventoryApp.Data;
+using InventoryApp.Models;
 using Microsoft.AspNetCore.Mvc;
 
 namespace InventoryApp.Controllers;
@@ -16,17 +17,37 @@ public class InventoryController : Controller
     {
         ViewData["Title"] = "Inventory";
         var items = _inventoryDB.Items.ToList();
+
         return View(items);
     }
 
     public IActionResult AddItem()
     {
         ViewData["Title"] = "Add Item";
-        return View();
+        return View(new Item());
     }
 
-    public IActionResult AddEditItemSubmit()
+    public IActionResult AddEditItemSubmit(Item inputItem)
     {
+        if (inputItem.Id > 0)
+        {
+            // Update existing item
+            var existingItem = _inventoryDB.Items.Find(inputItem.Id);
+            if (existingItem != null)
+            {
+                existingItem.Name = inputItem.Name;
+                existingItem.Price = inputItem.Price;
+                existingItem.StockCount = inputItem.StockCount;
+                _inventoryDB.SaveChanges();
+            }
+        }
+        else
+        {
+            // Add new item
+            _inventoryDB.Items.Add(inputItem);
+            _inventoryDB.SaveChanges();
+        }
+
         return RedirectToAction("ViewItems");
     }
 
