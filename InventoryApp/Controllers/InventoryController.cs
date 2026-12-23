@@ -21,4 +21,9 @@ public class InventoryController : Controller
         return RedirectToAction("ViewItems");
     }
 
+    public IActionResult EditItem()
+    {
+        return RedirectToAction("ViewItems");
+    }
+
 }
