@@ -13,6 +13,7 @@ public class InventoryController : Controller
         _inventoryDB = inventoryDB;
     }
 
+    [HttpGet]
     public IActionResult ViewItems()
     {
         ViewData["Title"] = "Inventory";
@@ -21,6 +22,7 @@ public class InventoryController : Controller
         return View(items);
     }
 
+    [HttpGet]
     public IActionResult AddItem()
     {
         ViewData["Title"] = "Add Item";
@@ -33,8 +35,9 @@ public class InventoryController : Controller
     {
         if (!ModelState.IsValid)
         {
-            ViewData["Title"] = "Add Item";
-            return View("AddItem", inputItem);
+            var isEditing = inputItem.Id > 0;
+            ViewData["Title"] = isEditing ? "Edit Item" : "Add Item";
+            return View(isEditing ? "EditItem" : "AddItem", inputItem);
         }
 
         if (inputItem.Id > 0)
@@ -56,12 +59,20 @@ public class InventoryController : Controller
             _inventoryDB.SaveChanges();
         }
 
-        return RedirectToAction("ViewItems");
+        return RedirectToAction(nameof(ViewItems));
     }
-
-    public IActionResult EditItem()
+    
+    [HttpGet]
+    public IActionResult EditItem(int id)
     {
         ViewData["Title"] = "Edit Item";
-        return View();
+        var item = _inventoryDB.Items.Find(id);
+        if (item == null)
+        {
+            // when item id is invalid we redirect to view items page
+            return RedirectToActionPermanent(nameof(ViewItems));
+        }
+
+        return View(item);
     }
 }
