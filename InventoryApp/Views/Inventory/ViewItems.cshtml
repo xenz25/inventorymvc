@@ -21,8 +21,8 @@
                 <tr>
                     <th>ID</th>
                     <th>Name</th>
-                    <th>Stocks</th>
                     <th>Price</th>
+                    <th>Stocks</th>
                     <th>Actions</th>
                 </tr>
             </thead>
@@ -32,8 +32,8 @@
                     <tr>
                         <td>@item.Id</td>
                         <td>@item.Name</td>
-                        <td>@item.StockCount</td>
                         <td>@item.Price</td>
+                        <td>@item.StockCount</td>
                         <td>
                             
                             <a asp-controller="Inventory" asp-action="EditItem" asp-route-id="@item.Id" class="btn btn-primary">
