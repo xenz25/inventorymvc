@@ -83,6 +83,7 @@ public class InventoryController : Controller
         var item = _inventoryDB.Items.Find(id);
         if (item == null)
         {
+            // when item id is invalid we redirect to view items page
             return RedirectToActionPermanent(nameof(ViewItems));
         }
 
