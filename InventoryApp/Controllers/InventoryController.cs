@@ -27,8 +27,16 @@ public class InventoryController : Controller
         return View(new Item());
     }
 
+    [HttpPost]
+    [ValidateAntiForgeryToken]
     public IActionResult AddEditItemSubmit(Item inputItem)
     {
+        if (!ModelState.IsValid)
+        {
+            ViewData["Title"] = "Add Item";
+            return View("AddItem", inputItem);
+        }
+
         if (inputItem.Id > 0)
         {
             // Update existing item

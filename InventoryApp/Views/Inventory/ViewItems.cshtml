@@ -2,22 +2,22 @@
 
 <h1>Inventory Items</h1>
 
+<div class="text-center mt-4">
 @{
     if (!Model.Any())
     {
-        <div class="text-center" style="margin-top: 100px">
-            <p>No items found in the inventory.</p>
-        </div>
+        <p>No items found in the inventory.</p>
     }
     else
     {
-        <table>
+        <table class="table">
             <thead>
                 <tr>
                     <th>ID</th>
                     <th>Name</th>
                     <th>Stocks</th>
                     <th>Price</th>
+                    <th>Actions</th>
                 </tr>
             </thead>
             <tbody>
@@ -28,9 +28,24 @@
                         <td>@item.Name</td>
                         <td>@item.StockCount</td>
                         <td>@item.Price</td>
+                        <td>
+                            
+                            <a asp-controller="Inventory" asp-action="EditItem" class="btn btn-primary">
+                                <i class="fa-solid fa-pen-clip" aria-hidden="true"></i> Edit
+                            </a>
+                            <a asp-controller="Inventory" asp-action="DeleteItem" class="btn btn-danger">
+                                <i class="fa-solid fa-trash-can" aria-hidden="true"></i> Delete
+                            </a>
+                        </td>
                     </tr>
                 }
             </tbody>
         </table>
     }
 }
+</div>
+<div class="d-flex justify-content-center mt-4">
+    <a asp-controller="Inventory" asp-action="AddItem" class="btn btn-primary">
+        <i class="fa-solid fa-plus" aria-hidden="true"></i> Add Item
+    </a>
+</div>
